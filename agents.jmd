@@ -1,0 +1,124 @@
+# agents.jmd — Codex SDLC Interactive Demo App (Public Sources)
+
+## 0) Mission
+Build a **local-first interactive demo app** that teaches how to use **Codex across the full software development lifecycle (SDLC)** for **two audiences**:
+1) **Non-technical stakeholders** (execs, product, partners).
+2) **Expert engineers** (staff/principal, platform leads, toolsmiths).
+
+The app must be grounded **only** in **public OpenAI materials** (documents + videos) and **explicitly cite sources** for every claim.
+
+Primary goal: **help teams move faster and better** with Codex, from discovery → design → implementation → testing → deployment → maintenance.
+
+---
+
+## 1) Source Requirements (Online Only)
+The app must ingest and cite **public sources**. At minimum, pull from:
+- https://www.chatprd.ai/how-i-ai/advanced-codex-workflows-with-openai-alex-embiricos
+- https://openai.com/business/guides-and-resources/how-openai-uses-codex/
+
+In addition, discover and include **other public OpenAI docs/videos** about Codex and SDLC best practices. Examples (not limited):
+- OpenAI blog posts, guides, and product pages mentioning Codex.
+- Public video content (talks/interviews) where Codex workflows are described.
+
+**Non-negotiable:**
+- All content shown in the app must be traceable to a downloaded, cached source snapshot.
+- Every lesson, tip, workflow, or recommendation must include a citation.
+
+---
+
+## 2) Audience-Specific Learning Paths
+Create **two parallel learning tracks** that share the same source corpus but present different depth:
+
+### 2.1 Non-Technical Track
+- Goal: understand capabilities, limits, ROI, and governance.
+- Format: short lessons, explainers, visual workflows, checklists.
+- No code required; focus on outcomes, safety, evaluation, and adoption playbooks.
+
+### 2.2 Expert Engineer Track
+- Goal: implement Codex into real SDLC workflows with measurable impact.
+- Format: deep dives, technical patterns, tool integration, prompt recipes.
+- Include technical artifacts: templates, checklists, example workflows, and evaluation plans.
+
+---
+
+## 3) App Features (Minimum Viable)
+The app should provide:
+1) **Learn**
+   - Topic modules that progress from onboarding → workflows → tooling → evaluation.
+2) **Playbooks**
+   - SDLC-specific workflows (e.g., requirements → planning → coding → review → QA → release).
+3) **Use-Case Gallery**
+   - Real examples pulled from the sources, with citations and outcomes.
+4) **Tutor Chat (RAG)**
+   - Ask questions; answers come from retrieved source chunks only.
+5) **Two-Audience Toggle**
+   - Switch between Non-Technical and Expert Engineer views without losing context.
+
+---
+
+## 4) Source-Grounded Content Rules
+- **No hallucinations**: If a topic is not in sources, say “not found.”
+- **Citation required** for every page section and tutor answer.
+- **Source snapshotting**: download and cache each source page and transcript in `/data/sources/` for reproducibility.
+
+---
+
+## 5) Ingestion + Indexing Pipeline
+Build scripts that:
+1) **Fetch sources**
+   - Download HTML for each URL, store raw snapshots.
+   - Extract readable text (preserve headings).
+2) **Video handling**
+   - For videos: collect official transcripts if available or use public transcripts. Store with timestamps.
+3) **Normalize to Markdown**
+   - Save `data/extracted/<doc_id>.md`.
+4) **Chunk + Index**
+   - Chunk by headings and ~800–1200 tokens.
+   - Build vector index for retrieval.
+
+**Output files:**
+- `data/manifest.json` (all sources with status)
+- `data/extracted/` (markdown)
+- `data/chunks.jsonl`
+- `data/index/`
+
+---
+
+## 6) App Pages
+- `/` → overview + audience toggle
+- `/learn/[topic]` → lesson content with citations
+- `/playbooks` → SDLC workflows
+- `/gallery` → use cases with outcomes
+- `/tutor` → source-grounded Q&A
+
+---
+
+## 7) Quality Gates
+- **Coverage report**: 100% of listed sources are ingested.
+- **Citation check**: no content appears without citations.
+- **Tutor check**: every answer includes citations or says “not found.”
+
+---
+
+## 8) Default Tech Stack (Best Fit)
+Use a **Next.js (TypeScript)** app with local ingestion scripts (Node or Python) and a local vector index.
+- Keep everything **local-first**.
+- Use simple, file-based storage for the corpus and metadata.
+
+---
+
+## 9) Success Criteria (Definition of Done)
+1) The app loads locally and works for both audiences.
+2) All sections and answers have citations to the cached sources.
+3) The app covers the full SDLC lifecycle for Codex usage using public OpenAI materials.
+4) The ingestion pipeline can be re-run to refresh sources.
+
+---
+
+## 10) First Run Checklist
+1) Fetch and cache required URLs.
+2) Build extraction + chunks + index.
+3) Launch the app in dev mode.
+4) Verify citations for multiple pages.
+
+End of agents.jmd
